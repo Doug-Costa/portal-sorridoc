@@ -1,11 +1,152 @@
-@import 'tailwindcss';
-
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
+@import "tailwindcss";
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    /* Custom Fonts */
+    --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+    /* Custom Colors - Mapped to Sorrimed Palette */
+    --color-sorrimed-green-50: #ecfdf5;
+    --color-sorrimed-green-100: #d1fae5;
+    --color-sorrimed-green-200: #a7f3d0;
+    --color-sorrimed-green-300: #6ee7b7;
+    --color-sorrimed-green-400: #34d399;
+    --color-sorrimed-green-500: #10b981;
+    --color-sorrimed-green-600: #059669;
+    --color-sorrimed-green-700: #047857;
+    --color-sorrimed-green-800: #065f46;
+    --color-sorrimed-green-900: #064e3b;
+
+    --color-sorrimed-blue-50: #f0f9ff;
+    --color-sorrimed-blue-100: #e0f2fe;
+    --color-sorrimed-blue-200: #bae6fd;
+    --color-sorrimed-blue-300: #7dd3fc;
+    --color-sorrimed-blue-400: #38bdf8;
+    --color-sorrimed-blue-500: #0ea5e9;
+    --color-sorrimed-blue-600: #0284c7;
+    --color-sorrimed-blue-700: #0369a1;
+    --color-sorrimed-blue-800: #075985;
+    --color-sorrimed-blue-900: #0c4a6e;
+
+    --color-brand-ice: #f8fafc;
+    --color-brand-slate-50: #f8fafc;
+    --color-brand-slate-100: #f1f5f9;
+    --color-brand-slate-200: #e2e8f0;
+    --color-brand-slate-300: #cbd5e1;
+    --color-brand-slate-400: #94a3b8;
+    --color-brand-slate-500: #64748b;
+    --color-brand-slate-600: #475569;
+    --color-brand-slate-700: #334155;
+    --color-brand-slate-800: #1e293b;
+    --color-brand-slate-900: #0f172a;
+
+    /* Shadows */
+    --shadow-premium: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+    --shadow-premium-hover: 0 20px 50px -12px rgba(0, 0, 0, 0.12);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+/* Basic UI Components using CSS variables to avoid @apply lookup issues in v4 */
+@layer components {
+    .glass-card {
+        background-color: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: var(--shadow-premium);
+    }
+    
+    .glass-sidebar {
+        background-color: rgba(15, 23, 42, 0.9);
+        backdrop-filter: blur(16px);
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-premium-green {
+        background-color: var(--color-sorrimed-green-500);
+        color: white;
+        font-weight: 600;
+        padding: 0.75rem 1.5rem;
+        border-radius: 1rem;
+        transition: all 0.3s;
+        box-shadow: var(--shadow-premium);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        border: none;
+    }
+    
+    .btn-premium-green:hover {
+        background-color: var(--color-sorrimed-green-600);
+        box-shadow: var(--shadow-premium-hover);
+    }
+
+    .btn-premium-green:active {
+        transform: scale(0.95);
+    }
+    
+    .btn-premium-blue {
+        background-color: var(--color-sorrimed-blue-500);
+        color: white;
+        font-weight: 600;
+        padding: 0.75rem 1.5rem;
+        border-radius: 1rem;
+        transition: all 0.3s;
+        box-shadow: var(--shadow-premium);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        border: none;
+    }
+
+    .btn-premium-blue:hover {
+        background-color: var(--color-sorrimed-blue-600);
+        box-shadow: var(--shadow-premium-hover);
+    }
+
+    .btn-premium-blue:active {
+        transform: scale(0.95);
+    }
+
+    .input-premium {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        background-color: white;
+        border: 1px solid var(--color-brand-slate-200);
+        border-radius: 1rem;
+        outline: none;
+        transition: all 0.3s;
+    }
+
+    .input-premium:focus {
+        border-color: var(--color-sorrimed-green-500);
+        box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+    }
+}
+
+@layer utilities {
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    .animate-fade-in-up {
+        animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
 }

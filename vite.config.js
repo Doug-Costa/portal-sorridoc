@@ -15,4 +15,25 @@ export default defineConfig({
             ignored: ['**/storage/framework/views/**'],
         },
     },
+    build: {
+        outDir: 'public/build',
+        assetsDir: 'assets',
+        sourcemap: process.env.NODE_ENV !== 'production',
+        rollupOptions: {
+            output: {
+                manualChunks: {
+                    vendor: ['jquery', 'bootstrap'],
+                    app: ['resources/js/app.js'],
+                },
+            },
+        },
+        chunkSizeWarningLimit: 1000,
+        minify: 'terser',
+        terserOptions: {
+            compress: {
+                drop_console: true,
+                drop_debugger: true,
+            },
+        },
+    },
 });

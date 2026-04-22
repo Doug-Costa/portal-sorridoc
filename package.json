@@ -3,15 +3,26 @@
     "private": true,
     "type": "module",
     "scripts": {
+        "dev": "vite",
         "build": "vite build",
-        "dev": "vite"
+        "build:prod": "NODE_ENV=production vite build",
+        "build:analyze": "vite-bundle-analyzer public/build/assets",
+        "optimize": "npm run build:prod && npm run optimize:css",
+        "optimize:css": "postcss resources/css/app.css -o public/css/app.min.css",
+        "clean": "rimraf public/build public/css public/js",
+        "fresh": "npm run clean && php artisan config:clear && php artisan cache:clear && php artisan view:clear"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",
+        "autoprefixer": "^10.5.0",
         "axios": "^1.11.0",
         "concurrently": "^9.0.1",
+        "cssnano": "^7.0.0",
         "laravel-vite-plugin": "^2.0.0",
-        "tailwindcss": "^4.0.0",
+        "postcss": "^8.5.10",
+        "rimraf": "^6.0.1",
+        "tailwindcss": "^4.2.3",
+        "terser": "^5.34.1",
         "vite": "^7.0.7"
     }
 }
