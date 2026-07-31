@@ -19,14 +19,6 @@ export default defineConfig({
         outDir: 'public/build',
         assetsDir: 'assets',
         sourcemap: process.env.NODE_ENV !== 'production',
-        rollupOptions: {
-            output: {
-                manualChunks: {
-                    vendor: ['jquery', 'bootstrap'],
-                    app: ['resources/js/app.js'],
-                },
-            },
-        },
         chunkSizeWarningLimit: 1000,
         minify: 'terser',
         terserOptions: {

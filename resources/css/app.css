@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
 @theme {
     /* Custom Fonts */
@@ -44,7 +45,6 @@
     --shadow-premium-hover: 0 20px 50px -12px rgba(0, 0, 0, 0.12);
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
 /* Basic UI Components using CSS variables to avoid @apply lookup issues in v4 */
 @layer components {
